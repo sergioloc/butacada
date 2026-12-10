@@ -1,0 +1,105 @@
+---
+interface Props {
+  size?: "header" | "footer";
+}
+
+const { size = "header" } = Astro.props;
+---
+
+<a class={`brand-logo brand-logo--${size}`} href="#inicio" aria-label="Butacada, inicio">
+  <svg class="brand-logo__icon" viewBox="0 0 44 48" fill="none" aria-hidden="true">
+    <path
+      class="brand-logo__back"
+      d="M12 5a5 5 0 0 1 5-5h10a5 5 0 0 1 5 5v18H12V5Z"
+    />
+    <path class="brand-logo__arm" d="M6 20h7v11H7a3 3 0 0 1-3-3v-5a3 3 0 0 1 2-3Z" />
+    <path class="brand-logo__arm" d="M38 20h-7v11h6a3 3 0 0 0 3-3v-5a3 3 0 0 0-2-3Z" />
+    <path
+      class="brand-logo__cushion"
+      d="M11.5 21h21a3.5 3.5 0 0 1 3.5 3.5v4a3.5 3.5 0 0 1-3.5 3.5h-21A3.5 3.5 0 0 1 8 28.5v-4a3.5 3.5 0 0 1 3.5-3.5Z"
+    />
+    <path class="brand-logo__leg" d="m13 32 1.5 10m16.5-10-1.5 10M11 43h22" />
+    <path class="brand-logo__seam" d="M18 5v12m8-12v12" />
+  </svg>
+  <span class="brand-logo__word">Butacada</span>
+</a>
+
+<style>
+  .brand-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+
+  .brand-logo__icon {
+    display: block;
+    width: 31px;
+    height: 35px;
+    flex: 0 0 auto;
+    overflow: visible;
+  }
+
+  .brand-logo__back,
+  .brand-logo__arm,
+  .brand-logo__leg {
+    fill: var(--color-red);
+  }
+
+  .brand-logo__cushion {
+    fill: var(--color-gold);
+  }
+
+  .brand-logo__leg {
+    fill: none;
+    stroke: var(--color-red);
+    stroke-linecap: round;
+    stroke-width: 2.5;
+  }
+
+  .brand-logo__seam {
+    stroke: var(--color-red-dark);
+    stroke-linecap: round;
+    stroke-width: 1.4;
+  }
+
+  .brand-logo__word {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.07em;
+  }
+
+  .brand-logo__word span {
+    color: var(--color-gold);
+  }
+
+  .brand-logo--footer {
+    gap: 9px;
+  }
+
+  .brand-logo--footer .brand-logo__icon {
+    width: 27px;
+    height: 31px;
+  }
+
+  .brand-logo--footer .brand-logo__word {
+    font-size: 1.45rem;
+  }
+
+  @media (max-width: 700px) {
+    .brand-logo {
+      gap: 8px;
+    }
+
+    .brand-logo--header .brand-logo__icon {
+      width: 28px;
+      height: 32px;
+    }
+
+    .brand-logo--header .brand-logo__word {
+      font-size: 1.4rem;
+    }
+  }
+</style>

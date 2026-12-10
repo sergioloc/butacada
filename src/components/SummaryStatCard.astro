@@ -1,0 +1,92 @@
+---
+import type { SummaryStat } from "../types/archive";
+
+interface Props {
+  stat: SummaryStat;
+}
+
+const { stat } = Astro.props;
+---
+
+<article class="stat-card">
+  <header class="stat-card__header">
+    <h2>{stat.label}</h2>
+    <span class={`material-symbols-outlined stat-card__icon stat-card__icon--${stat.accent}`} aria-hidden="true">
+      {stat.icon}
+    </span>
+  </header>
+  <div class="stat-card__body">
+    <p class="stat-card__value">{stat.value}</p>
+    <p class="stat-card__detail">{stat.detail}</p>
+  </div>
+</article>
+
+<style>
+  .stat-card {
+    display: flex;
+    min-height: 160px;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 19px;
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+    background: var(--color-surface-lowest);
+  }
+
+  .stat-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .stat-card__header h2 {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .stat-card__icon {
+    font-size: 1.15rem;
+  }
+
+  .stat-card__icon--primary {
+    color: var(--color-primary);
+  }
+
+  .stat-card__icon--secondary {
+    color: var(--color-secondary);
+    font-variation-settings: "FILL" 1;
+  }
+
+  .stat-card__icon--tertiary {
+    color: var(--color-tertiary);
+  }
+
+  .stat-card__body {
+    display: grid;
+    gap: 4px;
+  }
+
+  .stat-card__value {
+    margin: 0;
+    color: var(--color-ink);
+    font-family: var(--font-mono);
+    font-size: clamp(1.6rem, 2.5vw, 2rem);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.035em;
+    line-height: 1.2;
+  }
+
+  .stat-card__detail {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.83rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+  }
+</style>

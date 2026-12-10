@@ -1,0 +1,67 @@
+<div class="archive-toolbar" role="group" aria-label="Filtrar por formato">
+  <button
+    class="filter-chip is-active"
+    type="button"
+    data-filter-kind="all"
+    aria-pressed="true"
+  >
+    Todo
+  </button>
+  <button
+    class="filter-chip"
+    type="button"
+    data-filter-kind="movie"
+    aria-pressed="false"
+  >
+    Películas
+  </button>
+  <button
+    class="filter-chip"
+    type="button"
+    data-filter-kind="series"
+    aria-pressed="false"
+  >
+    Series
+  </button>
+</div>
+
+<style>
+  .archive-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .filter-chip {
+    min-height: 34px;
+    padding: 0 14px;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: var(--color-surface-lowest);
+    color: var(--color-muted);
+    cursor: pointer;
+    font-size: 0.76rem;
+    font-weight: 700;
+    transition:
+      background 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease;
+  }
+
+  .filter-chip:hover:not(.is-active) {
+    background: var(--color-surface-container);
+    color: var(--color-ink);
+  }
+
+  .filter-chip.is-active {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .filter-chip:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+</style>

@@ -1,0 +1,112 @@
+---
+import SummaryStatCard from "./SummaryStatCard.astro";
+import type { SummaryStat } from "../types/archive";
+
+interface Props {
+  stats: SummaryStat[];
+  firstYear: number;
+  lastRecorded: string;
+}
+
+const { stats, firstYear, lastRecorded } = Astro.props;
+---
+
+<section class="summary-section" id="estadisticas" aria-labelledby="summary-title">
+  <div class="page-container">
+    <div class="summary-section__intro">
+      <div>
+        <h1 id="summary-title">Diario de pantalla</h1>
+        <p>
+          Registro de películas y series vistas desde {firstYear}, con
+          puntuaciones personales y selecciones mensuales.
+        </p>
+      </div>
+      <span class="summary-section__updated">Última entrada · {lastRecorded}</span>
+    </div>
+
+    <div class="summary-grid">
+      {stats.map((stat) => <SummaryStatCard stat={stat} />)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .summary-section {
+    padding: 48px 0 0;
+  }
+
+  .summary-section__intro {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+
+  .summary-section__intro > div {
+    max-width: 760px;
+  }
+
+  .summary-section__intro h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.5vw, 2.75rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  .summary-section__intro p {
+    margin: 8px 0 0;
+    color: var(--color-muted);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .summary-section__updated {
+    flex: 0 0 auto;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  @media (max-width: 900px) {
+    .summary-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 650px) {
+    .summary-section {
+      padding-top: 32px;
+    }
+
+    .summary-section__intro {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .summary-section__intro p {
+      font-size: 0.92rem;
+    }
+
+    .summary-grid {
+      gap: 12px;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .summary-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

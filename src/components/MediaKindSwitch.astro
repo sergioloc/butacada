@@ -1,0 +1,66 @@
+---
+interface Props {
+  target: "top-rated" | "monthly-picks";
+  label: string;
+}
+
+const { target, label } = Astro.props;
+---
+
+<div class="kind-switch" role="group" aria-label={label} data-highlight-switch={target}>
+  <button
+    type="button"
+    data-kind-select="movie"
+    aria-pressed="true"
+  >
+    Películas
+  </button>
+  <button
+    type="button"
+    data-kind-select="series"
+    aria-pressed="false"
+  >
+    Series
+  </button>
+</div>
+
+<style>
+  .kind-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: var(--color-surface-lowest);
+  }
+
+  .kind-switch button {
+    min-height: 30px;
+    padding: 0 9px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--color-muted);
+    cursor: pointer;
+    font-size: 0.67rem;
+    transition:
+      background 150ms ease,
+      color 150ms ease,
+      border-color 150ms ease;
+  }
+
+  .kind-switch button:hover {
+    color: var(--color-gold);
+  }
+
+  .kind-switch button[aria-pressed="true"] {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .kind-switch button:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+</style>

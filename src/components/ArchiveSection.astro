@@ -1,0 +1,70 @@
+---
+import ArchiveToolbar from "./ArchiveToolbar.astro";
+import MediaGrid from "./MediaGrid.astro";
+import YearNavigation from "./YearNavigation.astro";
+import type { ArchiveItem } from "../types/archive";
+
+interface Props {
+  items: ArchiveItem[];
+  years: number[];
+  defaultYear: number;
+}
+
+const { items, years, defaultYear } = Astro.props;
+---
+
+<section
+  class="archive-section"
+  id="archivo-anual"
+  data-archive
+  data-default-year={defaultYear}
+  aria-labelledby="archive-title"
+>
+  <div class="page-container">
+    <header class="archive-section__header">
+      <div class="archive-section__intro">
+        <h2 id="archive-title">Archivo por año</h2>
+      </div>
+      <ArchiveToolbar />
+    </header>
+
+    <YearNavigation years={years} activeYear={defaultYear} />
+    <MediaGrid items={items} activeYear={defaultYear} />
+  </div>
+</section>
+
+<style>
+  .archive-section {
+    padding: 48px 0 56px;
+  }
+
+  .archive-section__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .archive-section__intro h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 3.4vw, 2.15rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  @media (max-width: 760px) {
+    .archive-section {
+      padding-top: 40px;
+    }
+
+    .archive-section__header {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 18px;
+    }
+  }
+</style>

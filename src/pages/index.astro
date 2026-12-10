@@ -1,13 +1,129 @@
 ---
-import "../styles/global.css";
+import ArchiveSummary from "../components/ArchiveSummary.astro";
+import ArchiveHighlights from "../components/ArchiveHighlights.astro";
+import ArchiveSection from "../components/ArchiveSection.astro";
+import MediaDetailDialog from "../components/MediaDetailDialog.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import monthlyRecommendations from "../data/monthly-recommendations.json";
+import movies from "../data/movies.json";
+import series from "../data/series.json";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import type { ArchiveItem, ArchiveRecord, SummaryStat } from "../types/archive";
+
+const movieRecords = movies as ArchiveRecord[];
+const seriesRecords = series as ArchiveRecord[];
+
+const items: ArchiveItem[] = [
+  ...movieRecords.map((item) => ({ ...item, kind: "movie" as const })),
+  ...seriesRecords.map((item) => ({ ...item, kind: "series" as const })),
+].sort(
+  (first, second) =>
+    new Date(second.watchedAt).getTime() - new Date(first.watchedAt).getTime(),
+);
+
+const years = [...new Set(items.map((item) => item.watchedYear))].sort(
+  (first, second) => second - first,
+);
+const defaultYear = years[0];
+const firstYear = Math.min(...years);
+const lastYear = Math.max(...years);
+const ratedItems = items.filter((item) => item.rating !== undefined);
+const averageRating =
+  ratedItems.reduce((sum, item) => sum + (item.rating ?? 0), 0) /
+  Math.max(ratedItems.length, 1);
+const highestRating = Math.max(...ratedItems.map((item) => item.rating ?? 0));
+const highestRatingCount = ratedItems.filter(
+  (item) => item.rating === highestRating,
+).length;
+const latestYearItems = items.filter((item) => item.watchedYear === defaultYear);
+const latestYearMovieCount = latestYearItems.filter(
+  (item) => item.kind === "movie",
+).length;
+const latestYearSeriesCount = latestYearItems.filter(
+  (item) => item.kind === "series",
+).length;
+const summaryStats: SummaryStat[] = [
+  {
+    label: `Visto en ${defaultYear}`,
+    value: String(latestYearItems.length),
+    detail: `${latestYearMovieCount} películas · ${latestYearSeriesCount} series`,
+    icon: "movie",
+    accent: "primary",
+  },
+  {
+    label: "Puntuación media",
+    value: `${averageRating.toLocaleString("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} / 10`,
+    detail: `${ratedItems.length} títulos puntuados`,
+    icon: "star",
+    accent: "secondary",
+  },
+  {
+    label: "Mejor puntuación",
+    value: `${highestRating.toLocaleString("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} / 10`,
+    detail: `${highestRatingCount} títulos`,
+    icon: "grade",
+    accent: "tertiary",
+  },
+  {
+    label: "Archivo histórico",
+    value: String(items.length),
+    detail: `Títulos desde ${firstYear}`,
+    icon: "inventory_2",
+    accent: "primary",
+  },
+];
+const lastRecorded = new Intl.DateTimeFormat("es-ES", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+}).format(new Date(`${items[0].watchedAt}T12:00:00`));
+const topRatedItems = [...items]
+  .filter((item) => item.rating !== undefined)
+  .sort(
+    (first, second) =>
+      (second.rating ?? 0) - (first.rating ?? 0) ||
+      second.watchedAt.localeCompare(first.watchedAt),
+  );
+const [recommendationYear, recommendationMonth] =
+  monthlyRecommendations.month.split("-").map(Number);
+const recommendationDate = new Date(
+  recommendationYear,
+  recommendationMonth - 1,
+  1,
+);
+const recommendationMonthLabel = new Intl.DateTimeFormat("es-ES", {
+  month: "long",
+}).format(recommendationDate);
+const monthlyPicks = monthlyRecommendations.items.flatMap((recommendation) => {
+  const item = items.find((entry) => entry.id === recommendation.id);
+  return item ? [{ ...recommendation, item }] : [];
+});
 ---
 
-<!doctype html>
-<html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <title>Butacada</title>
-  </head>
-  <body></body>
-</html>
+<BaseLayout>
+  <SiteHeader />
+  <main id="inicio">
+    <ArchiveSummary
+      stats={summaryStats}
+      firstYear={firstYear}
+      lastRecorded={lastRecorded}
+    />
+    <ArchiveHighlights
+      topRatedItems={topRatedItems}
+      month={recommendationMonthLabel}
+      recommendations={monthlyPicks}
+    />
+    <ArchiveSection
+      items={items}
+      years={years}
+      defaultYear={defaultYear}
+    />
+  </main>
+  <SiteFooter firstYear={firstYear} lastYear={lastYear} totalCount={items.length} />
+  <MediaDetailDialog />
+</BaseLayout>
+
+<script>
+  import "../scripts/archive";
+</script>

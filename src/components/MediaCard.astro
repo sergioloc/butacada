@@ -1,0 +1,191 @@
+---
+import PosterArt from "./PosterArt.astro";
+import type { ArchiveItem } from "../types/archive";
+
+interface Props {
+  item: ArchiveItem;
+  initialVisible: boolean;
+}
+
+const { item, initialVisible } = Astro.props;
+const typeLabel = item.kind === "movie" ? "Película" : "Serie";
+const watchedDate = new Date(`${item.watchedAt}T12:00:00`);
+const monthLabel = new Intl.DateTimeFormat("es-ES", {
+  month: "long",
+}).format(watchedDate);
+const fullDate = new Intl.DateTimeFormat("es-ES", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+}).format(watchedDate);
+const searchableText =
+  `${item.title} ${item.originalTitle ?? ""}`.toLocaleLowerCase("es-ES");
+const ratingLabel =
+  item.rating?.toLocaleString("es-ES", {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  }) ?? "";
+---
+
+<article
+  class="media-card"
+  data-media-card
+  data-year={item.watchedYear}
+  data-kind={item.kind}
+  data-search={searchableText}
+  hidden={!initialVisible}
+>
+  <button
+    class="media-card__button"
+    type="button"
+    data-open-detail
+    data-title={item.title}
+    data-original-title={item.originalTitle ?? ""}
+    data-type-label={typeLabel}
+    data-release-year={item.releaseYear}
+    data-watched-date={fullDate}
+    data-rating={item.rating ?? ""}
+    data-note={item.note ?? ""}
+    data-season={item.seasonLabel ?? ""}
+    aria-label={`Ver detalles de ${item.title}`}
+  >
+    <span class="media-card__poster">
+      <PosterArt item={item} />
+    </span>
+    <span class="media-card__body">
+      <span class="media-card__heading">
+        <strong class="media-card__title">{item.title}</strong>
+        {
+          item.rating !== undefined && (
+            <span
+              class={`media-card__rating${item.rating >= 9 ? " is-high" : ""}`}
+              aria-label={`Valoración: ${ratingLabel} sobre 10`}
+            >
+              {ratingLabel}
+            </span>
+          )
+        }
+      </span>
+      <span class="media-card__meta">
+        {typeLabel}   ·   {monthLabel}
+      </span>
+    </span>
+  </button>
+</article>
+
+<style>
+  .media-card {
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+    background: var(--color-surface-lowest);
+    transition: border-color 150ms ease;
+  }
+
+  .media-card[hidden] {
+    display: none;
+  }
+
+  .media-card:hover {
+    border-color: var(--color-primary);
+  }
+
+  .media-card__button {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    gap: 16px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .media-card__poster {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    border-radius: 4px;
+    background: var(--color-surface-container);
+  }
+
+  .media-card__poster > :global(.poster-art) {
+    height: 100%;
+    transition: transform 300ms ease;
+  }
+
+  .media-card__button:hover .media-card__poster > :global(.poster-art) {
+    transform: scale(1.025);
+  }
+
+  .media-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .media-card__heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .media-card__title {
+    overflow: hidden;
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: 1.12rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-overflow: ellipsis;
+    transition: color 150ms ease;
+  }
+
+  .media-card__button:hover .media-card__title {
+    color: var(--color-primary);
+  }
+
+  .media-card__rating {
+    flex: 0 0 auto;
+    padding: 3px 7px;
+    border-radius: 4px;
+    background: var(--color-surface-low);
+    color: var(--color-primary);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .media-card__rating.is-high {
+    color: var(--color-secondary);
+  }
+
+  .media-card__meta {
+    color: var(--color-muted);
+    font-size: 0.82rem;
+    line-height: 1.4;
+  }
+
+  .media-card__button:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 4px;
+  }
+
+  @media (max-width: 700px) {
+    .media-card {
+      padding: 9px;
+    }
+
+    .media-card__button {
+      gap: 12px;
+    }
+
+    .media-card__title {
+      font-size: 1rem;
+    }
+  }
+</style>

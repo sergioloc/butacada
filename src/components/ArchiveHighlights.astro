@@ -1,0 +1,347 @@
+---
+import MediaKindSwitch from "./MediaKindSwitch.astro";
+import PosterArt from "./PosterArt.astro";
+import type { ArchiveItem } from "../types/archive";
+
+interface Recommendation {
+  id: string;
+  item: ArchiveItem;
+}
+
+interface Props {
+  topRatedItems: ArchiveItem[];
+  month: string;
+  recommendations: Recommendation[];
+}
+
+const { topRatedItems, month, recommendations } = Astro.props;
+const ratedMovies = topRatedItems
+  .filter((item) => item.kind === "movie")
+  .slice(0, 4);
+const ratedSeries = topRatedItems
+  .filter((item) => item.kind === "series")
+  .slice(0, 4);
+const rankedItems = [...ratedMovies, ...ratedSeries];
+const monthlyMovies = recommendations.filter(
+  (recommendation) => recommendation.item.kind === "movie",
+);
+const monthlySeries = recommendations.filter(
+  (recommendation) => recommendation.item.kind === "series",
+);
+const monthlyItems = [...monthlyMovies, ...monthlySeries];
+const formatRating = (rating?: number) =>
+  rating?.toLocaleString("es-ES", {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  }) ?? "";
+---
+
+<section class="highlights" id="destacados" aria-label="Selección mensual y mejor valoradas">
+  <div class="page-container highlights__layout">
+    <div class="monthly-picks" id="recomendaciones" data-highlight-section="monthly-picks">
+      <header class="highlights__heading">
+        <h2>Recomendaciones de {month}</h2>
+        <MediaKindSwitch target="monthly-picks" label="Filtrar recomendaciones por formato" />
+      </header>
+
+      <div class="monthly-picks__grid">
+        {
+          monthlyItems.map(({ item }) => (
+            <article
+              class="monthly-pick"
+              data-highlight-item="monthly-picks"
+              data-kind={item.kind}
+              hidden={item.kind !== "movie"}
+            >
+              <div class="monthly-pick__art">
+                <PosterArt item={item} variant="landscape" />
+              </div>
+              <div class="monthly-pick__body">
+                <h3 class="monthly-pick__title">{item.title}</h3>
+                <p class="monthly-pick__metadata">
+                  {item.releaseYear}   ·   {item.genre}
+                </p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="top-rated" data-highlight-section="top-rated">
+      <header class="highlights__heading">
+        <h2>Mejor valoradas</h2>
+        <MediaKindSwitch target="top-rated" label="Filtrar mejor valoradas por formato" />
+      </header>
+
+      <div class="top-rated__list">
+        {
+          rankedItems.map((item) => {
+            const kindItems = item.kind === "movie" ? ratedMovies : ratedSeries;
+            const rank =
+              kindItems.findIndex((ratedItem) => ratedItem.id === item.id) + 1;
+
+            return (
+              <article
+                class="top-rated__item"
+                data-highlight-item="top-rated"
+                data-kind={item.kind}
+                hidden={item.kind !== "movie"}
+              >
+                <span class="top-rated__rank">{String(rank).padStart(2, "0")}</span>
+                <div class="top-rated__poster">
+                  <PosterArt item={item} variant="thumbnail" />
+                </div>
+                <div class="top-rated__copy">
+                  <h3>{item.title}</h3>
+                  <p>
+                    {item.releaseYear}   ·   {item.genre}
+                  </p>
+                </div>
+                <span
+                  class="top-rated__score"
+                  aria-label={`Valoración: ${formatRating(item.rating)} sobre 10`}
+                >
+                  {formatRating(item.rating)}
+                </span>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .highlights {
+    padding: 48px 0 0;
+  }
+
+  .highlights__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: stretch;
+    gap: 32px;
+  }
+
+  .monthly-picks,
+  .top-rated {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .highlights__heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .highlights__heading h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+
+  .monthly-picks__grid {
+    display: grid;
+    flex: 1;
+    min-height: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(0, 1fr);
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .monthly-pick {
+    display: flex;
+    height: 100%;
+    min-width: 0;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+    background: var(--color-surface-lowest);
+  }
+
+  .monthly-pick[hidden],
+  .top-rated__item[hidden] {
+    display: none;
+  }
+
+  .monthly-pick__art {
+    width: 100%;
+    min-height: 0;
+    flex: 1 1 0;
+    overflow: hidden;
+    background: var(--color-surface-container);
+  }
+
+  .monthly-pick__art :global(.poster-art) {
+    height: 100%;
+  }
+
+  .monthly-pick__body {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    gap: 5px;
+    padding: 17px;
+  }
+
+  .monthly-pick__title {
+    overflow: hidden;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .monthly-pick__metadata {
+    overflow: hidden;
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.82rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .top-rated__list {
+    display: grid;
+    flex: 1;
+    grid-template-rows: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .top-rated__item {
+    display: grid;
+    grid-template-columns: 24px 48px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    border: 1px solid var(--color-line);
+    border-radius: 8px;
+    background: var(--color-surface-lowest);
+    transition: border-color 150ms ease;
+  }
+
+  .top-rated__item:hover {
+    border-color: var(--color-primary);
+  }
+
+  .top-rated__rank {
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+
+  .top-rated__poster {
+    width: 48px;
+    height: 64px;
+    overflow: hidden;
+    border-radius: 4px;
+    background: var(--color-surface-container);
+  }
+
+  .top-rated__poster :global(.poster-art) {
+    height: 100%;
+  }
+
+  .top-rated__copy {
+    min-width: 0;
+  }
+
+  .top-rated__copy h3 {
+    overflow: hidden;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .top-rated__copy p {
+    margin: 4px 0 0;
+    color: var(--color-muted);
+    font-size: 0.8rem;
+    line-height: 1.35;
+  }
+
+  .top-rated__score {
+    padding: 5px 8px;
+    border-radius: 4px;
+    background: var(--color-surface-low);
+    color: var(--color-primary);
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 980px) {
+    .highlights__layout {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+
+    .monthly-picks__grid,
+    .top-rated__list {
+      flex: initial;
+      grid-template-rows: initial;
+    }
+
+    .monthly-picks__grid {
+      grid-auto-rows: initial;
+    }
+
+    .monthly-pick__art {
+      flex: 0 0 auto;
+      aspect-ratio: 16 / 9;
+    }
+
+    .monthly-pick__body {
+      flex: initial;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .highlights {
+      padding-top: 36px;
+    }
+
+    .monthly-picks__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .highlights__heading {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .top-rated__item {
+      grid-template-columns: 20px 42px minmax(0, 1fr) auto;
+      gap: 8px;
+      padding: 8px;
+    }
+
+    .top-rated__poster {
+      width: 42px;
+      height: 58px;
+    }
+  }
+</style>

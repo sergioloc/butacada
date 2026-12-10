@@ -1,1 +1,122 @@
-@import "tailwindcss";
+:root {
+  color-scheme: dark;
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background: var(--color-paper);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --color-paper: #1e2532;
+  --color-ink: #edf1f7;
+  --color-muted: #b8c3d4;
+  --color-surface: #1e2532;
+  --color-surface-lowest: #262e3d;
+  --color-surface-low: #2a3343;
+  --color-surface-container: #303a4c;
+  --color-surface-high: #374256;
+  --color-surface-highest: #3e4a60;
+  --color-surface-variant: #394457;
+  --color-line: #3d485c;
+  --color-primary: #ffba56;
+  --color-on-primary: #452b00;
+  --color-primary-container: #e09f3e;
+  --color-secondary: #ffb4a1;
+  --color-secondary-container: #7f301b;
+  --color-tertiary: #8fceff;
+  --color-error: #ffb4ab;
+  --color-red: var(--color-secondary);
+  --color-red-dark: #5d1805;
+  --color-gold: var(--color-primary);
+  --color-gold-light: #ffd28b;
+  --color-gold-dark: #835500;
+  --color-white: var(--color-surface-lowest);
+  --color-surface-raised: var(--color-surface-low);
+  --font-display: "Newsreader", Georgia, serif;
+  --font-body: "Lato", Arial, sans-serif;
+  --font-mono: "Spline Sans Mono", Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+::selection {
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+}
+
+.page-container {
+  width: min(1280px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  overflow: hidden;
+  font-family: "Material Symbols Outlined";
+  font-size: 1em;
+  font-style: normal;
+  font-weight: normal;
+  letter-spacing: normal;
+  line-height: 1;
+  text-transform: none;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  font-feature-settings: "liga";
+  -webkit-font-feature-settings: "liga";
+  -webkit-font-smoothing: antialiased;
+  vertical-align: middle;
+}
+
+@media (max-width: 700px) {
+  .page-container {
+    width: calc(100% - 32px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

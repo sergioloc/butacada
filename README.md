@@ -1,17 +1,3 @@
 # Butacada
 
-Proyecto base de Astro.
-
-## Desarrollo
-
-```sh
-pnpm install
-pnpm dev
-```
-
-## Producción
-
-```sh
-pnpm build
-pnpm preview
-```
+Archivo personal de películas y series, organizado por el año en que se vieron.

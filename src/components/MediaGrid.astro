@@ -1,0 +1,88 @@
+---
+import MediaCard from "./MediaCard.astro";
+import type { ArchiveItem } from "../types/archive";
+
+interface Props {
+  items: ArchiveItem[];
+  activeYear: number;
+}
+
+const { items, activeYear } = Astro.props;
+---
+
+<div
+  class="media-grid"
+  id="archive-panel"
+  role="tabpanel"
+  aria-labelledby={`year-tab-${activeYear}`}
+  tabindex="0"
+  data-media-grid
+>
+  {items.map((item) => <MediaCard item={item} initialVisible={item.watchedYear === activeYear} />)}
+</div>
+
+<div class="empty-state" data-empty-state hidden>
+  <p class="empty-state__title">No hay títulos con esos filtros.</p>
+  <p class="empty-state__text">Prueba otra búsqueda o limpia los filtros.</p>
+  <button type="button" data-reset-filters>Ver todo este año</button>
+</div>
+
+<style>
+  .media-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .empty-state {
+    padding: 48px 20px;
+    border: 1px dashed var(--color-line);
+    border-radius: 12px;
+    color: var(--color-muted);
+    text-align: center;
+  }
+
+  .empty-state[hidden] {
+    display: none;
+  }
+
+  .empty-state__title {
+    margin: 0 0 5px;
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+  }
+
+  .empty-state__text {
+    margin: 0;
+    font-size: 0.85rem;
+  }
+
+  .empty-state button {
+    margin-top: 16px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-primary);
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (min-width: 640px) {
+    .media-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .media-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
+    }
+  }
+</style>
