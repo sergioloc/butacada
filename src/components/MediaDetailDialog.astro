@@ -9,7 +9,20 @@
     <div class="detail-dialog__content">
       <p class="detail-dialog__kind" data-dialog-kind></p>
       <h2 id="detail-dialog-title" data-dialog-title></h2>
-      <p class="detail-dialog__original" data-dialog-original hidden></p>
+      <p class="detail-dialog__synopsis" data-dialog-synopsis hidden></p>
+      <a
+        class="detail-dialog__trailer"
+        data-dialog-trailer
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        hidden
+      >
+        Ver tráiler
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M5 15 15 5M6 5h9v9" />
+        </svg>
+      </a>
 
       <div class="detail-dialog__facts">
         <p data-dialog-meta></p>
@@ -88,9 +101,10 @@
     background: #111111;
   }
 
-  .detail-dialog__poster > :global(.poster-art) {
+  .detail-dialog__poster > :global(.cover-image) {
     width: 100%;
     max-width: 270px;
+    aspect-ratio: 2 / 3;
     box-shadow: 0 16px 30px rgba(0, 0, 0, 0.34);
   }
 
@@ -115,12 +129,37 @@
     line-height: 1.02;
   }
 
-  .detail-dialog__original {
-    margin: 2px 0 0;
+  .detail-dialog__synopsis {
+    margin: 12px 0 0;
     color: var(--color-muted);
-    font-family: var(--font-display);
-    font-size: 1rem;
-    font-style: italic;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .detail-dialog__trailer {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    gap: 7px;
+    margin-top: 12px;
+    color: var(--color-primary);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .detail-dialog__trailer:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .detail-dialog__trailer svg {
+    width: 15px;
+    height: 15px;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.5;
   }
 
   .detail-dialog__facts {
@@ -140,7 +179,9 @@
   }
 
   .detail-dialog__facts p[hidden],
-  .detail-dialog__note[hidden] {
+  .detail-dialog__note[hidden],
+  .detail-dialog__synopsis[hidden],
+  .detail-dialog__trailer[hidden] {
     display: none;
   }
 
@@ -194,7 +235,7 @@
       padding: 22px 55px;
     }
 
-    .detail-dialog__poster > :global(.poster-art) {
+    .detail-dialog__poster > :global(.cover-image) {
       width: min(190px, 100%);
     }
 

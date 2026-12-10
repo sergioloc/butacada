@@ -5,18 +5,34 @@ import ArchiveSection from "../components/ArchiveSection.astro";
 import MediaDetailDialog from "../components/MediaDetailDialog.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
-import monthlyRecommendations from "../data/monthly-recommendations.json";
-import movies from "../data/movies.json";
-import series from "../data/series.json";
+import monthlyRecommendations from "../data/recommendations.json";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import type { ArchiveItem, ArchiveRecord, SummaryStat } from "../types/archive";
 
-const movieRecords = movies as ArchiveRecord[];
-const seriesRecords = series as ArchiveRecord[];
+const movieFiles = import.meta.glob<ArchiveRecord[]>("../data/movies-*.json", {
+  eager: true,
+  import: "default",
+});
+const seriesFiles = import.meta.glob<ArchiveRecord[]>("../data/series-*.json", {
+  eager: true,
+  import: "default",
+});
+const movieRecords = Object.values(movieFiles).flat();
+const seriesRecords = Object.values(seriesFiles).flat();
+const getWatchedYear = (watchedAt: string) =>
+  new Date(`${watchedAt}T00:00:00Z`).getUTCFullYear();
 
 const items: ArchiveItem[] = [
-  ...movieRecords.map((item) => ({ ...item, kind: "movie" as const })),
-  ...seriesRecords.map((item) => ({ ...item, kind: "series" as const })),
+  ...movieRecords.map((item) => ({
+    ...item,
+    kind: "movie" as const,
+    watchedYear: getWatchedYear(item.watchedAt),
+  })),
+  ...seriesRecords.map((item) => ({
+    ...item,
+    kind: "series" as const,
+    watchedYear: getWatchedYear(item.watchedAt),
+  })),
 ].sort(
   (first, second) =>
     new Date(second.watchedAt).getTime() - new Date(first.watchedAt).getTime(),
@@ -32,10 +48,14 @@ const ratedItems = items.filter((item) => item.rating !== undefined);
 const averageRating =
   ratedItems.reduce((sum, item) => sum + (item.rating ?? 0), 0) /
   Math.max(ratedItems.length, 1);
-const highestRating = Math.max(...ratedItems.map((item) => item.rating ?? 0));
-const highestRatingCount = ratedItems.filter(
-  (item) => item.rating === highestRating,
-).length;
+const highestRating =
+  ratedItems.length > 0
+    ? Math.max(...ratedItems.map((item) => item.rating ?? 0))
+    : undefined;
+const highestRatingCount =
+  highestRating === undefined
+    ? 0
+    : ratedItems.filter((item) => item.rating === highestRating).length;
 const latestYearItems = items.filter((item) => item.watchedYear === defaultYear);
 const latestYearMovieCount = latestYearItems.filter(
   (item) => item.kind === "movie",
@@ -53,15 +73,24 @@ const summaryStats: SummaryStat[] = [
   },
   {
     label: "Puntuación media",
-    value: `${averageRating.toLocaleString("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} / 10`,
-    detail: `${ratedItems.length} títulos puntuados`,
+    value:
+      ratedItems.length > 0
+        ? `${averageRating.toLocaleString("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} / 10`
+        : "—",
+    detail:
+      ratedItems.length === 1
+        ? "1 título puntuado"
+        : `${ratedItems.length} títulos puntuados`,
     icon: "star",
     accent: "secondary",
   },
   {
     label: "Mejor puntuación",
-    value: `${highestRating.toLocaleString("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} / 10`,
-    detail: `${highestRatingCount} títulos`,
+    value:
+      highestRating === undefined
+        ? "—"
+        : `${highestRating.toLocaleString("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} / 10`,
+    detail: highestRating === undefined ? "Sin valoraciones" : `${highestRatingCount} títulos`,
     icon: "grade",
     accent: "tertiary",
   },

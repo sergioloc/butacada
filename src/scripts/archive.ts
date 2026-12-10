@@ -100,19 +100,23 @@ if (archive) {
     }
 
     const title = button.dataset.title ?? "";
-    const originalTitle = button.dataset.originalTitle ?? "";
     const typeLabel = button.dataset.typeLabel ?? "";
     const releaseYear = button.dataset.releaseYear ?? "";
     const watchedDate = button.dataset.watchedDate ?? "";
     const season = button.dataset.season ?? "";
     const rating = button.dataset.rating ?? "";
     const note = button.dataset.note ?? "";
+    const synopsis = button.dataset.synopsis ?? "";
+    const trailer = getYouTubeUrl(button.dataset.trailer ?? "");
 
     const titleElement = dialog.querySelector<HTMLElement>("[data-dialog-title]");
-    const originalElement = dialog.querySelector<HTMLElement>(
-      "[data-dialog-original]",
-    );
     const kindElement = dialog.querySelector<HTMLElement>("[data-dialog-kind]");
+    const synopsisElement = dialog.querySelector<HTMLElement>(
+      "[data-dialog-synopsis]",
+    );
+    const trailerElement = dialog.querySelector<HTMLAnchorElement>(
+      "[data-dialog-trailer]",
+    );
     const metaElement = dialog.querySelector<HTMLElement>("[data-dialog-meta]");
     const seasonElement = dialog.querySelector<HTMLElement>(
       "[data-dialog-season]",
@@ -125,19 +129,24 @@ if (archive) {
     );
     const noteElement = dialog.querySelector<HTMLElement>("[data-dialog-note]");
     const posterSlot = dialog.querySelector<HTMLElement>("[data-dialog-poster]");
-    const poster = button.querySelector<HTMLElement>(".poster-art");
+    const cover = button.querySelector<HTMLElement>(".cover-image");
 
     if (titleElement) {
       titleElement.textContent = title;
     }
 
-    if (originalElement) {
-      originalElement.textContent = originalTitle;
-      originalElement.hidden = !originalTitle || originalTitle === title;
-    }
-
     if (kindElement) {
       kindElement.textContent = typeLabel;
+    }
+
+    if (synopsisElement) {
+      synopsisElement.textContent = synopsis;
+      synopsisElement.hidden = !synopsis;
+    }
+
+    if (trailerElement) {
+      trailerElement.href = trailer || "#";
+      trailerElement.hidden = !trailer;
     }
 
     if (metaElement) {
@@ -164,11 +173,29 @@ if (archive) {
       noteWrap.hidden = !note;
     }
 
-    if (posterSlot && poster) {
-      posterSlot.replaceChildren(poster.cloneNode(true));
+    if (posterSlot && cover) {
+      posterSlot.replaceChildren(cover.cloneNode(true));
     }
 
     dialog.showModal();
+  }
+
+  function getYouTubeUrl(value: string) {
+    try {
+      const url = new URL(value);
+      const allowedHosts = [
+        "youtube.com",
+        "www.youtube.com",
+        "m.youtube.com",
+        "youtu.be",
+      ];
+
+      return url.protocol === "https:" && allowedHosts.includes(url.hostname)
+        ? url.href
+        : "";
+    } catch {
+      return "";
+    }
   }
 
   yearButtons.forEach((button) => {

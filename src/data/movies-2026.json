@@ -1,0 +1,299 @@
+[
+  {
+    "id": "avatar-fire-and-ash",
+    "title": "Avatar: Fuego y ceniza",
+    "releaseYear": 2025,
+    "genre": "Ciencia ficción",
+    "cover": "https://image.tmdb.org/t/p/w500/bRBeSHfGHwkEpImlhxPmOcUsaeg.jpg",
+    "watchedAt": "2026-01-10",
+    "rating": 8
+  },
+  {
+    "id": "sinners",
+    "title": "Los pecadores",
+    "releaseYear": 2025,
+    "genre": "Terror",
+    "cover": "https://image.tmdb.org/t/p/w500/fWPgbnt2LSqkQ6cdQc0SZN9CpLm.jpg",
+    "watchedAt": "2026-01-16",
+    "rating": 8
+  },
+  {
+    "id": "zootopia-2",
+    "title": "Zootrópolis 2",
+    "releaseYear": 2025,
+    "genre": "Animación",
+    "cover": "https://image.tmdb.org/t/p/w500/oJ7g2CifqpStmoYQyaLQgEU32qO.jpg",
+    "watchedAt": "2026-02-01",
+    "rating": 6.5
+  },
+  {
+    "id": "the-conjuring-last-rites",
+    "title": "Expediente Warren: El último rito",
+    "releaseYear": 2025,
+    "genre": "Terror",
+    "cover": "https://image.tmdb.org/t/p/w500/byWgphT74ClOVa8EOGzYDkl8DVL.jpg",
+    "watchedAt": "2026-02-17",
+    "rating": 6.5
+  },
+  {
+    "id": "project-hail-mary",
+    "title": "Proyecto Salvación",
+    "releaseYear": 2026,
+    "genre": "Ciencia ficción",
+    "cover": "https://image.tmdb.org/t/p/w500/iOb2fjXLbpJgyQXe46n1WtGCnaa.jpg",
+    "watchedAt": "2026-03-30",
+    "rating": 8.5
+  },
+  {
+    "id": "the-life-of-chuck",
+    "title": "La vida de Chuck",
+    "releaseYear": 2025,
+    "genre": "Drama",
+    "cover": "https://cdng.europosters.eu/pod_public/1300/316072.jpg",
+    "watchedAt": "2026-04-10",
+    "rating": 7
+  },
+  {
+    "id": "the-super-mario-galaxy-movie",
+    "title": "Super Mario Galaxy",
+    "releaseYear": 2026,
+    "genre": "Animación",
+    "cover": "https://image.tmdb.org/t/p/w500/eJGWx219ZcEMVQJhAgMiqo8tYY.jpg",
+    "watchedAt": "2026-04-28",
+    "rating": 6.5
+  },
+  {
+    "id": "the-long-walk",
+    "title": "La larga marcha",
+    "releaseYear": 2025,
+    "genre": "Thriller",
+    "cover": "https://image.tmdb.org/t/p/w500/wobVTa99eW0ht6c1rNNzLkazPtR.jpg",
+    "watchedAt": "2026-05-08",
+    "rating": 7
+  },
+  {
+    "id": "send-help",
+    "title": "Send Help",
+    "releaseYear": 2026,
+    "genre": "Terror",
+    "cover": "https://image.tmdb.org/t/p/w500/zbJWVHOtj3ljBzWgL1P8pxP03Up.jpg",
+    "watchedAt": "2026-05-19",
+    "rating": 6.5
+  },
+  {
+    "id": "nobody-2",
+    "title": "Nadie 2",
+    "releaseYear": 2025,
+    "genre": "Acción",
+    "cover": "https://image.tmdb.org/t/p/w500/svXVRoRSu6zzFtCzkRsjZS7Lqpd.jpg",
+    "watchedAt": "2026-06-10",
+    "rating": 6
+  },
+  {
+    "id": "the-running-man",
+    "title": "The Running Man",
+    "releaseYear": 2025,
+    "genre": "Acción",
+    "cover": "https://image.tmdb.org/t/p/w500/dKL78O9zxczVgjtNcQ9UkbYLzqX.jpg",
+    "watchedAt": "2026-06-14",
+    "rating": 6.5
+  },
+  {
+    "id": "disclosure-day",
+    "title": "El día de la revelación",
+    "releaseYear": 2026,
+    "genre": "Ciencia ficción",
+    "cover": "https://image.tmdb.org/t/p/w500/AnJ8IQJI23hNpYXVNaythu061Ru.jpg",
+    "watchedAt": "2026-06-20",
+    "rating": 7
+  },
+  {
+    "id": "the-sheep-detectives",
+    "title": "Las ovejas detectives",
+    "releaseYear": 2026,
+    "genre": "Comedia",
+    "cover": "https://image.tmdb.org/t/p/w500/iKy5460GdsoknM8ppmGlJbKxAKa.jpg",
+    "watchedAt": "2026-06-27",
+    "rating": 6.5
+  },
+  {
+    "id": "obsession",
+    "title": "Obsession",
+    "releaseYear": 2026,
+    "genre": "Terror",
+    "cover": "https://image.tmdb.org/t/p/w500/bRwnj8WEKBCvmfeUNOukJPwB43K.jpg",
+    "watchedAt": "2026-07-05",
+    "rating": 8
+  },
+  {
+    "id": "rental-family",
+    "title": "Rental Family",
+    "releaseYear": 2025,
+    "genre": "Comedia dramática",
+    "cover": "https://image.tmdb.org/t/p/w500/A5lswNlytTUrnMWsuD0NFfhZlf3.jpg",
+    "watchedAt": "2026-07-05",
+    "rating": 7
+  },
+  {
+    "id": "spider-man-brand-new-day",
+    "title": "Spider-Man: Brand New Day",
+    "releaseYear": 2026,
+    "genre": "Acción",
+    "cover": "https://m.media-amazon.com/images/S/pv-target-images/a14dabf698ced0e8567571405dad14a13085b93da04a1dc4684364d01d582bba.jpg",
+    "watchedAt": "2026-08-05",
+    "rating": 8
+  },
+  {
+    "id": "the-odyssey",
+    "title": "La Odisea",
+    "releaseYear": 2026,
+    "genre": "Aventura",
+    "cover": "https://image.tmdb.org/t/p/w500/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg",
+    "watchedAt": "2026-08-10",
+    "rating": 8
+  },
+  {
+    "id": "good-luck-have-fun-dont-die",
+    "title": "Buena suerte, pásalo bien, no mueras",
+    "releaseYear": 2026,
+    "genre": "Ciencia ficción",
+    "cover": "https://image.tmdb.org/t/p/w500/rWcfOdY7TU6lTdazWj0ebDZnAfO.jpg",
+    "watchedAt": "2026-09-02",
+    "rating": 7.5
+  },
+  {
+    "id": "masters-of-the-universe",
+    "title": "He-Man y los Masters del Universo",
+    "releaseYear": 2026,
+    "genre": "Fantasía",
+    "cover": "https://image.tmdb.org/t/p/w500/oRuyGUHdoaQxWP3SDfafGkStxTC.jpg",
+    "watchedAt": "2026-09-04",
+    "rating": 6
+  },
+  {
+    "id": "the-end-of-oak-street",
+    "title": "El final de Oak Street",
+    "releaseYear": 2026,
+    "genre": "Ciencia ficción",
+    "cover": "https://image.tmdb.org/t/p/w500/7DmtuAK5gYGlMFA45Oxkl1bEpIC.jpg",
+    "watchedAt": "2026-09-10",
+    "rating": 5.5
+  },
+  {
+    "id": "mortal-kombat-ii",
+    "title": "Mortal Kombat II",
+    "releaseYear": 2026,
+    "genre": "Acción",
+    "cover": "https://image.tmdb.org/t/p/w500/hwRdDFIhaEmpRgoki805YvyyjZf.jpg",
+    "watchedAt": "2026-09-18",
+    "rating": 6
+  },
+  {
+    "id": "the-drama",
+    "title": "El drama",
+    "releaseYear": 2026,
+    "genre": "Comedia dramática",
+    "cover": "https://image.tmdb.org/t/p/w500/rnIOUhzwJDfgQakx8EjoNyItKgs.jpg",
+    "watchedAt": "2026-09-26",
+    "rating": 7.5
+  },
+  {
+    "id": "supergirl",
+    "title": "Supergirl",
+    "releaseYear": 2026,
+    "genre": "Acción",
+    "cover": "https://image.tmdb.org/t/p/w500/uhzRnTW4DM13UQBvZP3eVNzQTuz.jpg",
+    "watchedAt": "2026-09-30",
+    "rating": 6
+  },
+  {
+    "id": "backrooms",
+    "title": "Backrooms",
+    "releaseYear": 2026,
+    "genre": "Terror",
+    "cover": "https://image.tmdb.org/t/p/w500/rhGx6E3qRNMgj3i5su2oukNHwIQ.jpg",
+    "watchedAt": "2026-10-01",
+    "rating": 7
+  },
+  {
+    "id": "practical-magic",
+    "title": "Practicamente magia",
+    "releaseYear": 1998,
+    "genre": "Romance",
+    "cover": "https://m.media-amazon.com/images/M/MV5BMzYwYjkxZWQtNTM1Zi00OGQ2LWI3NDQtYzM1OTEyNjczYjAzXkEyXkFqcGc@._V1_.jpg",
+    "watchedAt": "2026-10-02",
+    "rating": 5.5
+  },
+  {
+    "id": "heart-of-the-beast",
+    "title": "En el corazón de la bestia",
+    "releaseYear": 2026,
+    "genre": "Aventura",
+    "cover": "https://m.media-amazon.com/images/S/pv-target-images/8bbcc0da1c5432d7229bd16ac568e2bb34ee384aa74ec20ae5b8ff6951e46a37.jpg",
+    "watchedAt": "2026-10-04",
+    "rating": 7
+  },
+  {
+    "id": "smile-2",
+    "title": "Smile 2",
+    "releaseYear": 2024,
+    "genre": "Terror",
+    "cover": "https://image.tmdb.org/t/p/w500/ht8Uv9QPv9y7K0RvUyJIaXOZTfd.jpg",
+    "watchedAt": "2026-11-07",
+    "rating": 6
+  },
+  {
+    "id": "late-night-with-the-devil",
+    "title": "El último late night",
+    "releaseYear": 2024,
+    "genre": "Terror",
+    "cover": "https://image.tmdb.org/t/p/w500/mu8LRWT9GHkfiyHm7kgxT6YNvMW.jpg",
+    "watchedAt": "2026-11-13",
+    "rating": 7
+  },
+  {
+    "id": "tenzing",
+    "title": "Tenzing",
+    "releaseYear": 2026,
+    "genre": "Drama",
+    "cover": "https://image.tmdb.org/t/p/w500/eI0QW02PYqhnmIvLRdn9vrfVVP7.jpg",
+    "watchedAt": "2026-11-17",
+    "rating": 7
+  },
+  {
+    "id": "marty-supreme",
+    "title": "Marty Supreme",
+    "releaseYear": 2025,
+    "genre": "Drama",
+    "cover": "https://image.tmdb.org/t/p/w500/lYWEXbQgRTR4ZQleSXAgRbxAjvq.jpg",
+    "watchedAt": "2026-11-23",
+    "rating": 7.5
+  },
+  {
+    "id": "one-battle-after-another",
+    "title": "Una batalla tras otra",
+    "releaseYear": 2025,
+    "genre": "Thriller",
+    "cover": "https://image.tmdb.org/t/p/w500/lbBWwxBht4JFP5PsuJ5onpMqugW.jpg",
+    "watchedAt": "2026-11-26",
+    "rating": 7.5
+  },
+  {
+    "id": "la-bola-negra",
+    "title": "La bola negra",
+    "releaseYear": 2026,
+    "genre": "Drama",
+    "cover": "https://www.themoviedb.org/t/p/w1280/fbMdcemhmAed9jkKTzUKYoSpSnl.jpgg",
+    "watchedAt": "2026-11-29",
+    "rating": 8
+  },
+  {
+    "id": "blackberry",
+    "title": "BlackBerry",
+    "releaseYear": 2023,
+    "genre": "Drama",
+    "cover": "https://image.tmdb.org/t/p/w500/nQSvHZDuMlrZdm7ooMo8gb4CXhW.jpg",
+    "watchedAt": "2026-12-02",
+    "rating": 6.5
+  }
+]

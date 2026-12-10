@@ -1,5 +1,5 @@
 ---
-import PosterArt from "./PosterArt.astro";
+import CoverImage from "./CoverImage.astro";
 import type { ArchiveItem } from "../types/archive";
 
 interface Props {
@@ -18,8 +18,7 @@ const fullDate = new Intl.DateTimeFormat("es-ES", {
   month: "long",
   year: "numeric",
 }).format(watchedDate);
-const searchableText =
-  `${item.title} ${item.originalTitle ?? ""}`.toLocaleLowerCase("es-ES");
+const searchableText = item.title.toLocaleLowerCase("es-ES");
 const ratingLabel =
   item.rating?.toLocaleString("es-ES", {
     minimumFractionDigits: 1,
@@ -40,17 +39,18 @@ const ratingLabel =
     type="button"
     data-open-detail
     data-title={item.title}
-    data-original-title={item.originalTitle ?? ""}
     data-type-label={typeLabel}
     data-release-year={item.releaseYear}
     data-watched-date={fullDate}
     data-rating={item.rating ?? ""}
     data-note={item.note ?? ""}
+    data-synopsis={item.synopsis ?? ""}
+    data-trailer={item.trailer ?? ""}
     data-season={item.seasonLabel ?? ""}
     aria-label={`Ver detalles de ${item.title}`}
   >
     <span class="media-card__poster">
-      <PosterArt item={item} />
+      <CoverImage item={item} />
     </span>
     <span class="media-card__body">
       <span class="media-card__heading">
@@ -112,12 +112,12 @@ const ratingLabel =
     background: var(--color-surface-container);
   }
 
-  .media-card__poster > :global(.poster-art) {
+  .media-card__poster > :global(.cover-image) {
     height: 100%;
     transition: transform 300ms ease;
   }
 
-  .media-card__button:hover .media-card__poster > :global(.poster-art) {
+  .media-card__button:hover .media-card__poster > :global(.cover-image) {
     transform: scale(1.025);
   }
 

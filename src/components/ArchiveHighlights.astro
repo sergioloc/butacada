@@ -1,6 +1,6 @@
 ---
 import MediaKindSwitch from "./MediaKindSwitch.astro";
-import PosterArt from "./PosterArt.astro";
+import CoverImage from "./CoverImage.astro";
 import type { ArchiveItem } from "../types/archive";
 
 interface Recommendation {
@@ -54,7 +54,7 @@ const formatRating = (rating?: number) =>
               hidden={item.kind !== "movie"}
             >
               <div class="monthly-pick__art">
-                <PosterArt item={item} variant="landscape" />
+                <CoverImage item={item} variant="landscape" />
               </div>
               <div class="monthly-pick__body">
                 <h3 class="monthly-pick__title">{item.title}</h3>
@@ -90,7 +90,7 @@ const formatRating = (rating?: number) =>
               >
                 <span class="top-rated__rank">{String(rank).padStart(2, "0")}</span>
                 <div class="top-rated__poster">
-                  <PosterArt item={item} variant="thumbnail" />
+                  <CoverImage item={item} variant="thumbnail" decorative />
                 </div>
                 <div class="top-rated__copy">
                   <h3>{item.title}</h3>
@@ -185,7 +185,7 @@ const formatRating = (rating?: number) =>
     background: var(--color-surface-container);
   }
 
-  .monthly-pick__art :global(.poster-art) {
+  .monthly-pick__art :global(.cover-image) {
     height: 100%;
   }
 
@@ -256,7 +256,7 @@ const formatRating = (rating?: number) =>
     background: var(--color-surface-container);
   }
 
-  .top-rated__poster :global(.poster-art) {
+  .top-rated__poster :global(.cover-image) {
     height: 100%;
   }
 

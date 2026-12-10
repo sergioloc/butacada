@@ -1,0 +1,41 @@
+---
+import type { ArchiveItem } from "../types/archive";
+
+interface Props {
+  item: ArchiveItem;
+  variant?: "poster" | "landscape" | "thumbnail";
+  decorative?: boolean;
+}
+
+const { item, variant = "poster", decorative = false } = Astro.props;
+---
+
+<img
+  class={`cover-image cover-image--${variant}`}
+  src={item.cover}
+  alt={decorative ? "" : `Carátula de ${item.title}`}
+  loading="lazy"
+  decoding="async"
+/>
+
+<style>
+  .cover-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    background: var(--color-surface-container);
+  }
+
+  .cover-image--poster {
+    aspect-ratio: 2 / 3;
+  }
+
+  .cover-image--landscape {
+    aspect-ratio: 16 / 9;
+  }
+
+  .cover-image--thumbnail {
+    aspect-ratio: 3 / 4;
+  }
+</style>

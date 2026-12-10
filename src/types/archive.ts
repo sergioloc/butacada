@@ -1,41 +1,22 @@
 export type MediaKind = "movie" | "series";
 
-export type PosterTheme =
-  | "desert"
-  | "mist"
-  | "rose"
-  | "hotel"
-  | "court"
-  | "acid"
-  | "winter"
-  | "heron"
-  | "aftersun"
-  | "rhythm"
-  | "glass"
-  | "ember"
-  | "shogun"
-  | "fleabag"
-  | "slow-horses"
-  | "blue-eye"
-  | "succession";
-
 export interface ArchiveRecord {
   id: string;
   title: string;
-  originalTitle?: string;
   releaseYear: number;
   genre: string;
-  watchedYear: number;
+  cover: string;
   watchedAt: string;
   rating?: number;
   note?: string;
-  art: PosterTheme;
-  coverTitle: string;
+  synopsis?: string;
+  trailer?: string;
   seasonLabel?: string;
 }
 
 export interface ArchiveItem extends ArchiveRecord {
   kind: MediaKind;
+  watchedYear: number;
 }
 
 export interface SummaryStat {
