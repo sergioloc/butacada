@@ -46,14 +46,21 @@ const ratingLabel =
     data-synopsis={item.synopsis ?? ""}
     data-trailer={item.trailer ?? ""}
     data-season={item.seasonLabel ?? ""}
-    aria-label={`Ver detalles de ${item.title}`}
+    aria-label={`Ver detalles de ${item.title}${item.seasonLabel ? `, ${item.seasonLabel}` : ""}`}
   >
     <span class="media-card__poster">
       <CoverImage item={item} />
     </span>
     <span class="media-card__body">
       <span class="media-card__heading">
-        <strong class="media-card__title">{item.title}</strong>
+        <strong class="media-card__title">
+          {item.title}
+          {
+            item.seasonLabel && (
+              <span class="media-card__season">{item.seasonLabel}</span>
+            )
+          }
+        </strong>
         {
           typeof item.rating === "number" && (
             <span
@@ -146,6 +153,24 @@ const ratingLabel =
 
   .media-card__button:hover .media-card__title {
     color: var(--color-primary);
+  }
+
+  .media-card__season {
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 1px;
+    margin-left: 7px;
+    padding: 2px 4px;
+    border-radius: 3px;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-family: var(--font-mono);
+    font-size: 0.7em;
+    font-weight: 700;
+    line-height: 1;
+    transform: translateY(-0.08em);
+    vertical-align: middle;
+    white-space: nowrap;
   }
 
   .media-card__rating {
