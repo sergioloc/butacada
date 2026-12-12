@@ -97,15 +97,13 @@
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    padding: 28px;
-    background: #111111;
+    background: transparent;
   }
 
   .detail-dialog__poster > :global(.cover-image) {
     width: 100%;
     max-width: 270px;
     aspect-ratio: 2 / 3;
-    box-shadow: 0 16px 30px rgba(0, 0, 0, 0.34);
   }
 
   .detail-dialog__content {
@@ -139,18 +137,33 @@
   .detail-dialog__trailer {
     display: inline-flex;
     width: fit-content;
+    min-height: 42px;
     align-items: center;
     gap: 7px;
-    margin-top: 12px;
-    color: var(--color-primary);
+    margin-top: 18px;
+    padding: 0 15px;
+    border: 1px solid var(--color-primary);
+    border-radius: 6px;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
     font-size: 0.82rem;
     font-weight: 700;
     text-decoration: none;
+    transition:
+      background 150ms ease,
+      border-color 150ms ease,
+      transform 150ms ease;
   }
 
   .detail-dialog__trailer:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    border-color: var(--color-gold-light);
+    background: var(--color-gold-light);
+    transform: translateY(-1px);
+  }
+
+  .detail-dialog__trailer:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
   }
 
   .detail-dialog__trailer svg {
@@ -232,7 +245,6 @@
 
     .detail-dialog__poster {
       min-height: 0;
-      padding: 22px 55px;
     }
 
     .detail-dialog__poster > :global(.cover-image) {

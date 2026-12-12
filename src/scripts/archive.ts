@@ -150,7 +150,7 @@ if (archive) {
     }
 
     if (metaElement) {
-      metaElement.textContent = `Estreno ${releaseYear} · Vista el ${watchedDate}`;
+      metaElement.textContent = `Estreno ${releaseYear} · Añadida el ${watchedDate}`;
     }
 
     if (seasonElement) {
