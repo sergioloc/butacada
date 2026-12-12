@@ -9,6 +9,7 @@
     <div class="detail-dialog__content">
       <p class="detail-dialog__kind" data-dialog-kind></p>
       <h2 id="detail-dialog-title" data-dialog-title></h2>
+      <p class="detail-dialog__rating" data-dialog-rating hidden></p>
       <p class="detail-dialog__synopsis" data-dialog-synopsis hidden></p>
       <a
         class="detail-dialog__trailer"
@@ -27,7 +28,6 @@
       <div class="detail-dialog__facts">
         <p data-dialog-meta></p>
         <p data-dialog-season hidden></p>
-        <p class="detail-dialog__rating" data-dialog-rating hidden></p>
       </div>
 
       <div class="detail-dialog__note" data-dialog-note-wrap hidden>
@@ -194,12 +194,22 @@
   .detail-dialog__facts p[hidden],
   .detail-dialog__note[hidden],
   .detail-dialog__synopsis[hidden],
+  .detail-dialog__rating[hidden],
   .detail-dialog__trailer[hidden] {
     display: none;
   }
 
   .detail-dialog__rating {
-    color: var(--color-gold) !important;
+    width: fit-content;
+    margin: 8px 0;
+    padding: 8px 13px;
+    border-left: 3px solid var(--color-gold);
+    border-radius: 5px;
+    background: var(--color-surface-low);
+    color: var(--color-gold);
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    font-variant-numeric: tabular-nums;
     font-weight: 700;
   }
 

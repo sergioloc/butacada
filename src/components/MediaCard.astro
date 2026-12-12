@@ -10,9 +10,6 @@ interface Props {
 const { item, initialVisible } = Astro.props;
 const typeLabel = item.kind === "movie" ? "Película" : "Serie";
 const watchedDate = new Date(`${item.watchedAt}T12:00:00`);
-const monthLabel = new Intl.DateTimeFormat("es-ES", {
-  month: "long",
-}).format(watchedDate);
 const fullDate = new Intl.DateTimeFormat("es-ES", {
   day: "numeric",
   month: "long",
@@ -67,7 +64,7 @@ const ratingLabel =
         }
       </span>
       <span class="media-card__meta">
-        {typeLabel}   ·   {monthLabel}
+        {item.releaseYear}   ·   {item.genre}
       </span>
     </span>
   </button>

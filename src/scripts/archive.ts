@@ -150,7 +150,7 @@ if (archive) {
     }
 
     if (metaElement) {
-      metaElement.textContent = `Estreno ${releaseYear} · Añadida el ${watchedDate}`;
+      metaElement.textContent = `Año de estreno: ${releaseYear} · Añadida el ${watchedDate}`;
     }
 
     if (seasonElement) {
@@ -163,7 +163,7 @@ if (archive) {
         ? `★ ${Number(rating).toLocaleString("es-ES", {
             minimumFractionDigits: 1,
             maximumFractionDigits: 1,
-          })} / 10`
+          })}`
         : "";
       ratingElement.hidden = !rating;
     }
