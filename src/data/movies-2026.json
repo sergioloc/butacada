@@ -6,7 +6,9 @@
     "genre": "Ciencia ficción",
     "cover": "https://image.tmdb.org/t/p/w500/bRBeSHfGHwkEpImlhxPmOcUsaeg.jpg",
     "watchedAt": "2026-01-10",
-    "rating": 8
+    "rating": 8,
+    "trailer": "",
+    "synopsis": "La familia de Jake y Neytiri se enfrenta a una tribu Na'vi hostil, el Pueblo de las Cenizas, liderada por el implacable Varang, mientras los conflictos en Pandora se intensifican y surgen nuevos dilemas morales."
   },
   {
     "id": "sinners",
@@ -15,7 +17,9 @@
     "genre": "Terror",
     "cover": "https://image.tmdb.org/t/p/w500/fWPgbnt2LSqkQ6cdQc0SZN9CpLm.jpg",
     "watchedAt": "2026-01-16",
-    "rating": 8
+    "rating": 8,
+    "trailer": "",
+    "synopsis": "Intentando dejar atrás sus problemáticas vidas, los hermanos gemelos regresan a su ciudad natal para empezar de nuevo, pero descubren que un mal aún mayor los espera."
   },
   {
     "id": "zootopia-2",
@@ -24,7 +28,9 @@
     "genre": "Animación",
     "cover": "https://image.tmdb.org/t/p/w500/oJ7g2CifqpStmoYQyaLQgEU32qO.jpg",
     "watchedAt": "2026-02-01",
-    "rating": 6.5
+    "rating": 6.5,
+    "trailer": "",
+    "synopsis": "La valiente coneja policía Judy Hopps y su amigo, el zorro Nick Wilde, vuelven a unir fuerzas para resolver un nuevo caso, el más peligroso y complejo de sus carreras."
   },
   {
     "id": "the-conjuring-last-rites",
@@ -33,7 +39,9 @@
     "genre": "Terror",
     "cover": "https://image.tmdb.org/t/p/w500/byWgphT74ClOVa8EOGzYDkl8DVL.jpg",
     "watchedAt": "2026-02-17",
-    "rating": 6.5
+    "rating": 6.5,
+    "trailer": "",
+    "synopsis": "Los investigadores paranormales Ed y Lorraine Warren se enfrentan a un último y aterrador caso en el que deben enfrentarse a misteriosas entidades."
   },
   {
     "id": "project-hail-mary",
@@ -42,7 +50,9 @@
     "genre": "Ciencia ficción",
     "cover": "https://image.tmdb.org/t/p/w500/iOb2fjXLbpJgyQXe46n1WtGCnaa.jpg",
     "watchedAt": "2026-03-30",
-    "rating": 8.5
+    "rating": 8.5,
+    "trailer": "",
+    "synopsis": "Un astronauta intenta salvar la Tierra desde su nave en el espacio exterior."
   },
   {
     "id": "the-life-of-chuck",
@@ -51,7 +61,9 @@
     "genre": "Drama",
     "cover": "https://cdng.europosters.eu/pod_public/1300/316072.jpg",
     "watchedAt": "2026-04-10",
-    "rating": 7
+    "rating": 7,
+    "trailer": "",
+    "synopsis": "Una historia que reafirma la vida y cambia de género, basada en la novela de Stephen King sobre tres capítulos de la vida de un hombre común llamado Charles Krantz."
   },
   {
     "id": "the-super-mario-galaxy-movie",
@@ -60,7 +72,9 @@
     "genre": "Animación",
     "cover": "https://image.tmdb.org/t/p/w500/eJGWx219ZcEMVQJhAgMiqo8tYY.jpg",
     "watchedAt": "2026-04-28",
-    "rating": 6.5
+    "rating": 6.5,
+    "trailer": "",
+    "synopsis": "Mario y Luigi ayudan a la Princesa Peach en el Reino Champiñón y conocen a un nuevo aliado: Yoshi. Cuando una celebración desencadena una aventura galáctica, los hermanos viajan al espacio para detener a Bowser Jr. y proteger a Rosalina."
   },
   {
     "id": "the-long-walk",
@@ -69,7 +83,9 @@
     "genre": "Thriller",
     "cover": "https://image.tmdb.org/t/p/w500/wobVTa99eW0ht6c1rNNzLkazPtR.jpg",
     "watchedAt": "2026-05-08",
-    "rating": 7
+    "rating": 7,
+    "trailer": "",
+    "synopsis": "Un grupo de adolescentes compite en un concurso anual conocido como «La Larga Marcha», en el que deben mantener una cierta velocidad al caminar o recibir un disparo."
   },
   {
     "id": "send-help",
@@ -78,7 +94,9 @@
     "genre": "Terror",
     "cover": "https://image.tmdb.org/t/p/w500/zbJWVHOtj3ljBzWgL1P8pxP03Up.jpg",
     "watchedAt": "2026-05-19",
-    "rating": 6.5
+    "rating": 6.5,
+    "trailer": "",
+    "synopsis": "Una empleada y su insufrible jefe quedan varados en una isla desierta, siendo los únicos supervivientes de un accidente de avión. Allí deberán superar viejos rencores y colaborar si quieren salir con vida."
   },
   {
     "id": "nobody-2",
@@ -87,7 +105,9 @@
     "genre": "Acción",
     "cover": "https://image.tmdb.org/t/p/w500/svXVRoRSu6zzFtCzkRsjZS7Lqpd.jpg",
     "watchedAt": "2026-06-10",
-    "rating": 6
+    "rating": 6,
+    "trailer": "",
+    "synopsis": "La apacible vida suburbana de un exasesino se desmorona tras un asalto en su hogar que desvela oscuros secretos del pasado de su esposa, obligándole a regresar a su violento pasado."
   },
   {
     "id": "the-running-man",
@@ -96,7 +116,9 @@
     "genre": "Acción",
     "cover": "https://image.tmdb.org/t/p/w500/dKL78O9zxczVgjtNcQ9UkbYLzqX.jpg",
     "watchedAt": "2026-06-14",
-    "rating": 6.5
+    "rating": 6.5,
+    "trailer": "",
+    "synopsis": "Un hombre se une a un programa de juegos en el que los concursantes, a los que se les permite ir a cualquier parte del mundo, son perseguidos por «cazadores» empleados para matarlos."
   },
   {
     "id": "disclosure-day",
@@ -105,7 +127,9 @@
     "genre": "Ciencia ficción",
     "cover": "https://image.tmdb.org/t/p/w500/AnJ8IQJI23hNpYXVNaythu061Ru.jpg",
     "watchedAt": "2026-06-20",
-    "rating": 7
+    "rating": 7,
+    "trailer": "",
+    "synopsis": "Tras un extraño incidente en su casa, la meteoróloga Margaret Fairchild habla inesperadamente un idioma alienígena durante una emisión en directo. Sus habilidades atraen la atención de una organización que oculta pruebas de vida extraterrestre, mientras el analista Daniel Kellner intenta hacerlas públicas."
   },
   {
     "id": "the-sheep-detectives",
@@ -114,7 +138,9 @@
     "genre": "Comedia",
     "cover": "https://image.tmdb.org/t/p/w500/iKy5460GdsoknM8ppmGlJbKxAKa.jpg",
     "watchedAt": "2026-06-27",
-    "rating": 6.5
+    "rating": 6.5,
+    "trailer": "",
+    "synopsis": "Cada noche, un pastor lee una novela policíaca, imaginando que sus ovejas pueden entenderla. Cuando lo encuentran muerto, las ovejas se dan cuenta de que se trata de un asesinato y creen saber todo lo necesario para resolverlo."
   },
   {
     "id": "obsession",
@@ -123,7 +149,9 @@
     "genre": "Terror",
     "cover": "https://image.tmdb.org/t/p/w500/bRwnj8WEKBCvmfeUNOukJPwB43K.jpg",
     "watchedAt": "2026-07-05",
-    "rating": 8
+    "rating": 8,
+    "trailer": "",
+    "synopsis": "El anhelo romántico desesperado de un hombre por su amor platónico desencadena un hechizo siniestro en el perturbador debut de Curry Barker."
   },
   {
     "id": "rental-family",
@@ -132,7 +160,9 @@
     "genre": "Comedia dramática",
     "cover": "https://image.tmdb.org/t/p/w500/A5lswNlytTUrnMWsuD0NFfhZlf3.jpg",
     "watchedAt": "2026-07-05",
-    "rating": 7
+    "rating": 7,
+    "trailer": "",
+    "synopsis": "Un actor en Tokio es contratado como chico simbólico americano para una empresa familiar de alquiler, lo que le lleva a un viaje inesperado interpretando papeles en la vida de otras personas."
   },
   {
     "id": "spider-man-brand-new-day",
@@ -141,7 +171,9 @@
     "genre": "Acción",
     "cover": "https://m.media-amazon.com/images/S/pv-target-images/a14dabf698ced0e8567571405dad14a13085b93da04a1dc4684364d01d582bba.jpg",
     "watchedAt": "2026-08-05",
-    "rating": 8
+    "rating": 8,
+    "trailer": "",
+    "synopsis": "Tras el Día del Juicio Final, Peter Parker intenta centrarse en la universidad y abandonar a Spider-Man. Cuando una nueva amenaza pone en peligro a sus amigos, debe romper su promesa y volver al traje."
   },
   {
     "id": "the-odyssey",
@@ -150,7 +182,9 @@
     "genre": "Aventura",
     "cover": "https://image.tmdb.org/t/p/w500/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg",
     "watchedAt": "2026-08-10",
-    "rating": 8
+    "rating": 8,
+    "trailer": "",
+    "synopsis": "Tras la guerra de Troya, el héroe griego Odiseo regresa a Ítaca, Grecia, enfrentándose a figuras de la mitología griega como el Cíclope Polifemo, las Sirenas y Calipso."
   },
   {
     "id": "good-luck-have-fun-dont-die",
@@ -159,7 +193,9 @@
     "genre": "Ciencia ficción",
     "cover": "https://image.tmdb.org/t/p/w500/rWcfOdY7TU6lTdazWj0ebDZnAfO.jpg",
     "watchedAt": "2026-09-02",
-    "rating": 7.5
+    "rating": 7.5,
+    "trailer": "",
+    "synopsis": "Un hombre del futuro llega a un restaurante de Los Ángeles, donde debe reunir al grupo adecuado de clientes para que se unan a él en una misión destinada a salvar al mundo de la amenaza de una inteligencia artificial fuera de control."
   },
   {
     "id": "masters-of-the-universe",
@@ -168,7 +204,9 @@
     "genre": "Fantasía",
     "cover": "https://image.tmdb.org/t/p/w500/oRuyGUHdoaQxWP3SDfafGkStxTC.jpg",
     "watchedAt": "2026-09-04",
-    "rating": 6
+    "rating": 6,
+    "trailer": "",
+    "synopsis": "Un príncipe, varado en la Tierra de niño, recupera años después una espada mágica. De vuelta en Eternia, lucha contra Skeletor para proteger su hogar, pero debe enfrentarse a su pasado para desbloquear su verdadero poder como He-Man."
   },
   {
     "id": "the-end-of-oak-street",
@@ -177,7 +215,9 @@
     "genre": "Ciencia ficción",
     "cover": "https://image.tmdb.org/t/p/w500/7DmtuAK5gYGlMFA45Oxkl1bEpIC.jpg",
     "watchedAt": "2026-09-10",
-    "rating": 5.5
+    "rating": 5.5,
+    "trailer": "",
+    "synopsis": "Después de que un misterioso fenómeno cósmico modifique Oak Street y su entorno suburbano, la familia Platt descubre que su supervivencia depende de permanecer unida mientras se orienta en un lugar que ya no reconoce."
   },
   {
     "id": "mortal-kombat-ii",
@@ -186,7 +226,9 @@
     "genre": "Acción",
     "cover": "https://image.tmdb.org/t/p/w500/hwRdDFIhaEmpRgoki805YvyyjZf.jpg",
     "watchedAt": "2026-09-18",
-    "rating": 6
+    "rating": 6,
+    "trailer": "",
+    "synopsis": "Los guerreros más queridos, incluyendo a Johnny Cage, luchan juntos en un combate definitivo contra el malvado Shao Kahn, cuyo reino amenaza con destruir la Tierra y a quienes la protegen."
   },
   {
     "id": "the-drama",
@@ -195,7 +237,9 @@
     "genre": "Comedia dramática",
     "cover": "https://image.tmdb.org/t/p/w500/rnIOUhzwJDfgQakx8EjoNyItKgs.jpg",
     "watchedAt": "2026-09-26",
-    "rating": 7.5
+    "rating": 7.5,
+    "trailer": "",
+    "synopsis": "Los planes de boda perfectos de una pareja se convierten en caos cuando un impactante secreto sale a la luz días antes de la ceremonia."
   },
   {
     "id": "supergirl",
@@ -204,7 +248,9 @@
     "genre": "Acción",
     "cover": "https://image.tmdb.org/t/p/w500/uhzRnTW4DM13UQBvZP3eVNzQTuz.jpg",
     "watchedAt": "2026-09-30",
-    "rating": 6
+    "rating": 6,
+    "trailer": "",
+    "synopsis": "Kara Zor-El, también conocida como Supergirl, une fuerzas con una compañera inesperada en un viaje interestelar de venganza y justicia cuando un adversario inesperado la golpea donde más le duele."
   },
   {
     "id": "backrooms",
@@ -213,7 +259,9 @@
     "genre": "Terror",
     "cover": "https://image.tmdb.org/t/p/w500/rhGx6E3qRNMgj3i5su2oukNHwIQ.jpg",
     "watchedAt": "2026-10-01",
-    "rating": 7
+    "rating": 7,
+    "trailer": "",
+    "synopsis": "Una extraña puerta aparece en el sótano de una sala de exposición de muebles."
   },
   {
     "id": "practical-magic",
@@ -222,7 +270,9 @@
     "genre": "Romance",
     "cover": "https://m.media-amazon.com/images/M/MV5BMzYwYjkxZWQtNTM1Zi00OGQ2LWI3NDQtYzM1OTEyNjczYjAzXkEyXkFqcGc@._V1_.jpg",
     "watchedAt": "2026-10-02",
-    "rating": 5.5
+    "rating": 5.5,
+    "trailer": "",
+    "synopsis": "Dos hermanas brujas, criadas por sus excéntricas tías en un pequeño pueblo, se enfrentan a prejuicios y a una maldición que amenaza con impedirles encontrar el amor verdadero."
   },
   {
     "id": "heart-of-the-beast",
@@ -231,7 +281,9 @@
     "genre": "Aventura",
     "cover": "https://m.media-amazon.com/images/S/pv-target-images/8bbcc0da1c5432d7229bd16ac568e2bb34ee384aa74ec20ae5b8ff6951e46a37.jpg",
     "watchedAt": "2026-10-04",
-    "rating": 7
+    "rating": 7,
+    "trailer": "",
+    "synopsis": "Un soldado herido de las Fuerzas Especiales y su perro militar luchan por sobrevivir en la naturaleza salvaje de Alaska mientras buscan el camino a casa."
   },
   {
     "id": "smile-2",
@@ -240,7 +292,9 @@
     "genre": "Terror",
     "cover": "https://image.tmdb.org/t/p/w500/ht8Uv9QPv9y7K0RvUyJIaXOZTfd.jpg",
     "watchedAt": "2026-11-07",
-    "rating": 6
+    "rating": 6,
+    "trailer": "",
+    "synopsis": "A punto de embarcarse en una gira mundial, la estrella del pop Skye Riley empieza a experimentar sucesos cada vez más aterradores e inexplicables. Abrumada por los horrores y la presión de la fama, se ve obligada a enfrentarse a su pasado."
   },
   {
     "id": "late-night-with-the-devil",
@@ -249,7 +303,9 @@
     "genre": "Terror",
     "cover": "https://image.tmdb.org/t/p/w500/mu8LRWT9GHkfiyHm7kgxT6YNvMW.jpg",
     "watchedAt": "2026-11-13",
-    "rating": 7
+    "rating": 7,
+    "trailer": "",
+    "synopsis": "En la noche de Halloween de 1977, Jack Delroy presenta un programa especial en el que entrevista a un médium, a un mago escéptico y a una parapsicóloga que acude acompañada de una joven superviviente de una secta satánica."
   },
   {
     "id": "tenzing",
@@ -258,7 +314,9 @@
     "genre": "Drama",
     "cover": "https://image.tmdb.org/t/p/w500/eI0QW02PYqhnmIvLRdn9vrfVVP7.jpg",
     "watchedAt": "2026-11-17",
-    "rating": 7
+    "rating": 7,
+    "trailer": "",
+    "synopsis": "La historia de uno de los alpinistas más importantes de la historia que, junto a Edmund Hillary, se convirtió en la primera persona en alcanzar la cumbre del Everest."
   },
   {
     "id": "marty-supreme",
@@ -267,7 +325,9 @@
     "genre": "Drama",
     "cover": "https://image.tmdb.org/t/p/w500/lYWEXbQgRTR4ZQleSXAgRbxAjvq.jpg",
     "watchedAt": "2026-11-23",
-    "rating": 7.5
+    "rating": 7.5,
+    "trailer": "",
+    "synopsis": "Marty Mauser, un joven con un sueño que nadie respeta, pasa por un infierno en su búsqueda de la grandeza."
   },
   {
     "id": "one-battle-after-another",
@@ -276,7 +336,9 @@
     "genre": "Thriller",
     "cover": "https://image.tmdb.org/t/p/w500/lbBWwxBht4JFP5PsuJ5onpMqugW.jpg",
     "watchedAt": "2026-11-26",
-    "rating": 7.5
+    "rating": 7.5,
+    "trailer": "",
+    "synopsis": "Cuando su malvado enemigo resurge después de 16 años, una banda de exrevolucionarios se reúne para rescatar a la hija de uno de los suyos."
   },
   {
     "id": "la-bola-negra",
@@ -285,7 +347,9 @@
     "genre": "Drama",
     "cover": "https://www.themoviedb.org/t/p/w1280/fbMdcemhmAed9jkKTzUKYoSpSnl.jpgg",
     "watchedAt": "2026-11-29",
-    "rating": 8
+    "rating": 8,
+    "trailer": "",
+    "synopsis": "Explora el significado de ser gay en diferentes épocas a través de tres vidas enlazadas, uniendo sexualidad, deseo, dolor y herencia."
   },
   {
     "id": "blackberry",
@@ -294,6 +358,8 @@
     "genre": "Drama",
     "cover": "https://image.tmdb.org/t/p/w500/nQSvHZDuMlrZdm7ooMo8gb4CXhW.jpg",
     "watchedAt": "2026-12-02",
-    "rating": 6.5
+    "rating": 6.5,
+    "trailer": "",
+    "synopsis": "La historia del meteórico ascenso y la catastrófica desaparición del primer teléfono inteligente del mundo."
   }
 ]
