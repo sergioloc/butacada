@@ -7,7 +7,7 @@ export interface ArchiveRecord {
   genre: string;
   cover: string;
   watchedAt: string;
-  rating?: number;
+  rating?: number | "";
   note?: string;
   synopsis?: string;
   trailer?: string;

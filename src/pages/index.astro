@@ -44,7 +44,10 @@ const years = [...new Set(items.map((item) => item.watchedYear))].sort(
 const defaultYear = years[0];
 const firstYear = Math.min(...years);
 const lastYear = Math.max(...years);
-const ratedItems = items.filter((item) => item.rating !== undefined);
+const isRated = (
+  item: ArchiveItem,
+): item is ArchiveItem & { rating: number } => typeof item.rating === "number";
+const ratedItems = items.filter(isRated);
 const averageRating =
   ratedItems.reduce((sum, item) => sum + (item.rating ?? 0), 0) /
   Math.max(ratedItems.length, 1);
@@ -108,7 +111,7 @@ const lastRecorded = new Intl.DateTimeFormat("es-ES", {
   year: "numeric",
 }).format(new Date(`${items[0].watchedAt}T12:00:00`));
 const topRatedItems = [...items]
-  .filter((item) => item.rating !== undefined)
+  .filter(isRated)
   .sort(
     (first, second) =>
       (second.rating ?? 0) - (first.rating ?? 0) ||

@@ -17,10 +17,12 @@ const fullDate = new Intl.DateTimeFormat("es-ES", {
 }).format(watchedDate);
 const searchableText = item.title.toLocaleLowerCase("es-ES");
 const ratingLabel =
-  item.rating?.toLocaleString("es-ES", {
+  typeof item.rating === "number"
+    ? item.rating.toLocaleString("es-ES", {
     minimumFractionDigits: 1,
     maximumFractionDigits: 1,
-  }) ?? "";
+      })
+    : "";
 ---
 
 <article
@@ -53,7 +55,7 @@ const ratingLabel =
       <span class="media-card__heading">
         <strong class="media-card__title">{item.title}</strong>
         {
-          item.rating !== undefined && (
+          typeof item.rating === "number" && (
             <span
               class={`media-card__rating${item.rating >= 9 ? " is-high" : ""}`}
               aria-label={`Valoración: ${ratingLabel} sobre 10`}
